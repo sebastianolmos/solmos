@@ -2,3 +2,36 @@
   {{ $fade := resources.Get "js/nebula-fade.js" | resources.Minify | resources.Fingerprint (site.Params.fingerprintAlgorithm | default "sha512") }}
   <script defer src="{{ $fade.RelPermalink }}" integrity="{{ $fade.Data.Integrity }}"></script>
 {{ end }}
+
+{{ if and .IsPage (eq .Section "posts") }}
+  <style>
+    #main-content {
+      --post-content-width: {{ site.Params.postContentWidthRem | default 56 }}rem;
+    }
+
+    #main-content > article > #single_header,
+    #main-content > article > section .article-content {
+      max-width: min(100%, var(--post-content-width));
+    }
+
+    @media (min-width: 64rem) {
+      #main-content > article > section:has(.toc-right) {
+        /* Let the index use the space to the right of the site's content column. */
+        width: calc(50% + 50vw - 2rem);
+        max-width: none;
+        display: grid;
+        grid-template-columns:
+          minmax(0, min(var(--post-content-width), calc(100% - 16rem)))
+          minmax(16rem, 24rem);
+      }
+
+      #main-content > article > section:has(.toc-right) > :has(> .article-content) {
+        max-width: none;
+      }
+
+      #main-content > article > section > :has(.toc-right) {
+        margin-inline-start: 0;
+      }
+    }
+  </style>
+{{ end }}

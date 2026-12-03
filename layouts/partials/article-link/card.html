@@ -48,6 +48,8 @@
         {{ $featuredURL = $default.url }}
       {{ else if $default.obj }}
         {{ $featured = $default.obj }}
+      {{ else if eq .Section "posts" }}
+        {{ $featured = resources.Get "images/nebula.svg" }}
       {{ end }}
     {{ end }}
 
@@ -108,7 +110,11 @@
       </a>
     </header>
     <div class="text-sm text-neutral-500 dark:text-neutral-400">
-      {{ partial "article-meta/basic.html" . }}
+      {{ if eq .Section "posts" }}
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ time.Format ":date_long" .Date }}</time>
+      {{ else }}
+        {{ partial "article-meta/basic.html" . }}
+      {{ end }}
     </div>
     {{ if .Params.showSummary | default (.Site.Params.list.showSummary | default false) }}
       <div class="article-link__summary prose dark:prose-invert mt-1 line-clamp-5">

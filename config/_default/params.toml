@@ -18,6 +18,8 @@ enableStructuredBreadcrumbs = false
 replyByEmail = false
 
 mainSections = ["projects"]
+# Maximum reading column width for individual posts, in rem.
+postContentWidthRem = 56
 # robots = ""
 
 disableImageOptimization = false

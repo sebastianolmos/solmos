@@ -9,5 +9,6 @@ webbSkyframe:
   removed: La observación dejó de estar disponible.
   unavailable: La interacción estará disponible próximamente.
 home:
+  latest_posts: "Últimos posts"
   featured_projects: "Proyectos destacados"
   view_more_projects: "Ver más proyectos"

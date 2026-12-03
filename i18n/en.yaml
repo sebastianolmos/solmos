@@ -9,5 +9,6 @@ webbSkyframe:
   removed: This observation is no longer available.
   unavailable: Interaction will be available soon.
 home:
+  latest_posts: "Latest posts"
   featured_projects: "Featured projects"
   view_more_projects: "View more projects"

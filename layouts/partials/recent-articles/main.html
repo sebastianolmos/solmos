@@ -41,3 +41,16 @@
     </div>
   {{ end }}
 {{ end }}
+
+{{ with site.GetPage "/posts" }}
+  {{ with first 3 .RegularPages.ByDate.Reverse }}
+    <section class="mt-12 w-full" aria-labelledby="latest-posts">
+      <h2 id="latest-posts" class="mb-10 text-2xl font-extrabold">{{ i18n "home.latest_posts" }}</h2>
+      <div class="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+        {{ range . }}
+          {{ partial "article-link/card.html" . }}
+        {{ end }}
+      </div>
+    </section>
+  {{ end }}
+{{ end }}

@@ -1,7 +1,7 @@
 shortcode:
   recent_articles: "Latest projects"
 cv:
-  download: "Download resume (PDF)"
+  download: "Download Resume (PDF)"
 webbSkyframe:
   next: Next
   loading: Loading another observation…

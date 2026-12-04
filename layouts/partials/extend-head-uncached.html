@@ -3,6 +3,11 @@
   <script defer src="{{ $fade.RelPermalink }}" integrity="{{ $fade.Data.Integrity }}"></script>
 {{ end }}
 
+{{ if and site.Params.smartTOC (in .TableOfContents "<ul") }}
+  {{ $tocCurrent := resources.Get "js/toc-current.js" | resources.Minify | resources.Fingerprint (site.Params.fingerprintAlgorithm | default "sha512") }}
+  <script defer src="{{ $tocCurrent.RelPermalink }}" integrity="{{ $tocCurrent.Data.Integrity }}"></script>
+{{ end }}
+
 {{ if and .IsPage (eq .Section "posts") }}
   <style>
     #main-content {

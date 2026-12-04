@@ -87,21 +87,117 @@ body:has([data-nebula-home]) #background-canvas {
   }
 }
 
-/* Give the CV timeline enough room for its dates on desktop. */
-@media (min-width: 48rem) {
-  body:has(.article-content a[href^="/cv/"]) .article-content {
-    max-width: 72rem;
+/* Use Blowfish's default reading width for resume text and give tables the full column. */
+#main-content:has(.resume-table) > article {
+  --resume-content-width: 65ch;
+}
+
+#main-content:has(.resume-table) #single_header,
+#main-content:has(.resume-table) .article-content > :is(p, ul, ol) {
+  max-width: var(--resume-content-width);
+}
+
+#main-content:has(.resume-table) > article > section .article-content {
+  max-width: 100%;
+}
+
+@media (min-width: 64rem) {
+  #main-content:has(.resume-table) > article:has(.toc-right) {
+    --resume-toc-width: 14rem;
+    --resume-column-gap: 2rem;
   }
 
-  body:has(.article-content a[href^="/cv/"]) .article-content .flex.justify-between > h3 {
-    flex-shrink: 0;
-    white-space: nowrap;
+  #main-content:has(.resume-table) > article > section:has(.toc-right) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--resume-toc-width);
+    gap: var(--resume-column-gap);
   }
+
+  #main-content:has(.resume-table) > article > section > :has(.toc-right) {
+    margin-inline-start: 0;
+    padding-inline-start: 0;
+  }
+
+  #main-content:has(.resume-table) > article > section:has(.toc-right) > :has(> .article-content) {
+    max-width: none;
+  }
+}
+
+/* Keep horizontal scrolling inside the table region. */
+.resume-table {
+  --resume-logo-size: 5.5rem;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.resume-table table {
+  display: table;
+  width: 100%;
+  min-width: 44rem;
+  margin-block: 1rem;
+  table-layout: fixed;
+}
+
+.resume-table td:first-child figure {
+  display: grid;
+  place-items: center;
+  min-height: var(--resume-logo-size);
+  margin: 0;
+}
+
+.resume-table :is(th, td) {
+  text-align: center;
+  vertical-align: middle;
+}
+
+.resume-table :is(th, td):first-child {
+  width: calc(var(--resume-logo-size) + 0.5rem);
+}
+
+.resume-table td:first-child img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: var(--resume-logo-size);
+  max-height: var(--resume-logo-size);
+  margin: 0;
+}
+
+.resume-table:not(.resume-table--experience) :is(th, td):last-child {
+  width: 4.5rem;
+}
+
+.resume-table--experience th:nth-child(2) {
+  width: 6rem;
+}
+
+.resume-table--experience th:nth-child(3) {
+  width: 24%;
+}
+
+.resume-table--experience th:nth-child(4) {
+  width: 5.75rem;
+}
+
+.resume-table--experience td:nth-child(4) {
+  white-space: nowrap;
 }
 
 /* Add a little breathing room between the floating header edge and the site name. */
 body > header .main-menu > a.text-base.font-medium {
   margin-inline-start: 0.5rem;
+}
+
+.toc a[aria-current="location"] {
+  color: rgb(var(--color-primary-700));
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+:root.dark .toc a[aria-current="location"] {
+  color: rgb(var(--color-primary-300));
 }
 
 /* Give project articles room beside Blowfish's table of contents. */

@@ -1,4 +1,10 @@
 {{- $files := dict "es" "sebastian-cv-es.pdf" "en" "sebastian-resume-en.pdf" -}}
 {{- with index $files .Page.Language.Lang -}}
-  <a href="{{ printf "cv/%s" . | relURL }}" download>{{ i18n "cv.download" }}</a>
+  <a
+    class="inline-flex items-center gap-2 !rounded-md bg-primary-600 px-4 py-2 !text-neutral !no-underline hover:!bg-primary-500 dark:bg-primary-800 dark:hover:!bg-primary-700"
+    href="{{ printf "cv/%s" . | relURL }}"
+    download>
+    <span aria-hidden="true">{{ $.Inner }}</span>
+    {{ i18n "cv.download" }}
+  </a>
 {{- end -}}

@@ -1,7 +1,6 @@
 # solmos.dev
 
-Portafolio profesional de Sebastián, Ingeniero Civil en Computación de la
-Universidad de Chile. Disponible en español e inglés.
+Portafolio profesional. Disponible en español e inglés.
 
 Sitio: https://solmos.dev/
 

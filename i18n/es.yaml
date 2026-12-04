@@ -1,7 +1,7 @@
 shortcode:
   recent_articles: "Últimos proyectos"
 cv:
-  download: "Descargar CV en PDF"
+  download: "Descargar CV (PDF)"
 webbSkyframe:
   next: Siguiente
   loading: Cargando otra observación…

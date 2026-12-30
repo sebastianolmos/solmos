@@ -3,6 +3,9 @@ title: Space War — 2D Space Shooter with OpenGL
 date: 2020-01-01
 weight: 110
 featureImage: spacewar_eyecatch.png
+liveurl: https://play.solmos.dev/space-war/
+liveLabel: Play game
+liveAriaLabel: Play Space War
 summary: A 2D space shooter with enemy waves, visible hitboxes, and a parallax space background.
 tags: [Game Development, Computer Graphics, Python, OpenGL]
 showTaxonomies: true
@@ -11,7 +14,13 @@ showDate: true
 
 I developed a desktop game where you pilot a ship, dodge shots, and eliminate waves of enemies before losing your three lives. The game takes place against a background of stars, nebulae, and planets moving at different speeds.
 
-[View the source code on GitHub](https://github.com/sebastianolmos/space_war) · [Watch the sample video](https://youtu.be/xSro4OZhk54)
+[Play in the browser](https://play.solmos.dev/space-war/) · [Web port code on GitHub](https://github.com/sebastianolmos/degu-ports/tree/main/apps/space-war) · [Original code on GitHub](https://github.com/sebastianolmos/space_war) · [Watch the sample video](https://youtu.be/xSro4OZhk54)
+
+## Play in the browser
+
+You can play the web port of Space War right here (hosted at [play.solmos.dev](https://play.solmos.dev/space-war/) as part of [degu-ports](https://github.com/sebastianolmos/degu-ports/tree/main/apps/space-war)).
+
+{{< playable-embed url="https://play.solmos.dev/space-war/" title="Space War — Playable browser port" >}}
 
 ## Context and personal contribution
 

@@ -3,6 +3,9 @@ title: Space War — Juego de naves 2D con OpenGL
 date: 2020-01-01
 weight: 110
 featureImage: spacewar_eyecatch.png
+liveurl: https://play.solmos.dev/space-war/
+liveLabel: Probar juego
+liveAriaLabel: Probar Space War
 summary: Juego 2D de naves con oleadas enemigas, colisiones visibles y un fondo espacial con paralaje.
 tags: [Desarrollo de videojuegos, Computación gráfica, Python, OpenGL]
 showTaxonomies: true
@@ -11,7 +14,13 @@ showDate: true
 
 Desarrollé un juego de escritorio en el que pilotas una nave, esquivas disparos y eliminas oleadas enemigas antes de perder tus tres vidas. La partida transcurre sobre un fondo de estrellas, nebulosas y planetas que se desplazan a distintas velocidades.
 
-[Ver el código en GitHub](https://github.com/sebastianolmos/space_war) · [Video de muestra](https://youtu.be/xSro4OZhk54)
+[Probar en el navegador](https://play.solmos.dev/space-war/) · [Código del port web en GitHub](https://github.com/sebastianolmos/degu-ports/tree/main/apps/space-war) · [Código original en GitHub](https://github.com/sebastianolmos/space_war) · [Video de muestra](https://youtu.be/xSro4OZhk54)
+
+## Probar en el navegador
+
+Puedes jugar directamente desde aquí el port web de Space War (publicado en [play.solmos.dev](https://play.solmos.dev/space-war/) como parte de [degu-ports](https://github.com/sebastianolmos/degu-ports/tree/main/apps/space-war)).
+
+{{< playable-embed url="https://play.solmos.dev/space-war/" title="Space War — Port jugable en el navegador" >}}
 
 ## Contexto y aporte personal
 

@@ -12,3 +12,7 @@ home:
   latest_posts: "Latest posts"
   featured_projects: "Featured projects"
   view_more_projects: "View more projects"
+project:
+  live_default: "Try app"
+playableEmbed:
+  open_standalone: "Open full page"

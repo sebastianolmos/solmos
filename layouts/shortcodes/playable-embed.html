@@ -1,0 +1,30 @@
+{{- $url := .Get "url" -}}
+{{- $lang := site.Language.Lang -}}
+{{- $sep := cond (in $url "?") "&" "?" -}}
+{{- $embedURL := printf "%s%sembed=1&lang=%s" $url $sep $lang -}}
+{{- $title := .Get "title" | default .Page.Title -}}
+{{- $openLabel := .Get "openLabel" | default (i18n "playableEmbed.open_standalone") -}}
+<div class="playable-embed not-prose">
+  <div class="playable-embed__frame">
+    <iframe
+      class="playable-embed__iframe"
+      src="{{ $embedURL | safeURL }}"
+      title="{{ $title }}"
+      loading="lazy"
+      allow="fullscreen; gamepad"
+      allowfullscreen></iframe>
+  </div>
+  <div class="playable-embed__footer">
+    <a
+      class="playable-embed__link"
+      href="{{ $url | safeURL }}"
+      target="_blank"
+      rel="noopener noreferrer">
+      {{ $openLabel }}
+      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4.5 11.5 11 5" />
+        <path d="M5 5h6v6" />
+      </svg>
+    </a>
+  </div>
+</div>

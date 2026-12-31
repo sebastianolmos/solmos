@@ -6,6 +6,7 @@ featureImage: card-initial.svg
 summary: Explore calibrated James Webb observations. Each card pairs a NIRCam image with its sky field and Webb’s position during the exposure.
 tags: [Data Visualization, Software Architecture, Web Development, Scientific Computing, Serverless Computing, Python, TypeScript]
 showTaxonomies: true
+showDate: true
 ---
 
 Webb Skyframe is an interactive explorer for real observations from the James Webb Space Telescope. Each card brings together an image captured by its NIRCam instrument, a view of the region of the sky it observed, and the positions of Earth, the Moon, and the telescope at the time of the exposure.
